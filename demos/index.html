@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sites pour restaurants et commerces | Gabriel Lecerf</title>
+<meta name="description" content="Exemples de sites pour restaurants, commerces et artisans : trois formules et treize styles.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#151515">
+<link rel="icon" href="styles/01-glassmorphism/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ec;color:#151515;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{background:#151515;color:#f3f1ec;padding:40px 16px 32px}
+.cadre{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(1.9rem,7vw,3rem);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em;text-wrap:balance}
+header p{margin:0;color:#bdb8ae;max-width:40em}
+.signature{margin-top:18px!important;font-size:.9rem}
+nav.raccourcis{position:sticky;top:0;z-index:5;background:#f3f1ec;border-bottom:1px solid #dcd7cc}
+nav.raccourcis .cadre{display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
+nav.raccourcis a{flex:none;text-decoration:none;font-weight:600;font-size:.92rem;padding:9px 14px;border:1px solid #cfc9bd;border-radius:6px;background:#fff}
+section{padding:32px 16px 8px}
+h2{font-size:1.5rem;margin:0 0 6px}
+.intro{color:#5f5b53;margin:0 0 20px;max-width:42em}
+.grille{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+@media(min-width:700px){.grille{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}}
+.formules{grid-template-columns:1fr}
+@media(min-width:700px){.formules{grid-template-columns:repeat(3,1fr)}}
+.carte{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid #e2ddd3;border-radius:10px;overflow:hidden;transition:transform .2s}
+.carte:active{transform:scale(.98)}
+.carte img{width:100%;height:auto;aspect-ratio:360/620;object-fit:cover;object-position:top;display:block;border-bottom:1px solid #eee}
+.formules .carte img{aspect-ratio:360/420}
+.sur{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#b4462b;padding:12px 12px 0}
+.titre{font-weight:700;font-size:1.05rem;padding:2px 12px 0}
+.texte{font-size:.86rem;color:#5f5b53;padding:4px 12px 0}
+.voir{margin:10px 12px 12px;padding:10px;text-align:center;background:#151515;color:#fff;border-radius:6px;font-weight:600;font-size:.88rem}
+footer{padding:40px 16px 56px;color:#5f5b53;font-size:.88rem}
+footer a{font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="cadre">
+  <h1>Un site clair pour votre établissement</h1>
+  <p>Horaires, carte, téléphone et adresse visibles en quelques secondes, sur téléphone comme sur ordinateur. Touchez un exemple pour l'ouvrir.</p>
+  <p class="signature">Gabriel Lecerf · création de sites à Laval</p>
+</div></header>
+<nav class="raccourcis" aria-label="Aller à"><div class="cadre"><a href="#formules">Les 3 formules</a><a href="#styles">13 styles</a><a href="#contact">Contact</a></div></nav>
+<main>
+  <section id="formules"><div class="cadre">
+    <h2>Les trois formules</h2>
+    <p class="intro">De la page simple au site complet avec réservation en ligne.</p>
+    <div class="grille formules"><a class="carte" href="basique/index.html">
+  <img src="apercus/basique.jpg" alt="Aperçu sur téléphone : Basique" width="360" height="620" loading="lazy">
+  <span class="sur">Électricien</span><span class="titre">Basique</span><span class="texte">Une page claire : horaires, zone, téléphone en haut, bouton Appeler toujours visible.</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="intermediaire/index.html">
+  <img src="apercus/intermediaire.jpg" alt="Aperçu sur téléphone : Intermédiaire" width="360" height="620" loading="lazy">
+  <span class="sur">Restaurant</span><span class="titre">Intermédiaire</span><span class="texte">Plusieurs pages : carte filtrable (végétarien, allergènes), réservation selon les horaires, galerie.</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="avance/index.html">
+  <img src="apercus/avance.jpg" alt="Aperçu sur téléphone : Avancé" width="360" height="620" loading="lazy">
+  <span class="sur">Salon haut de gamme</span><span class="titre">Avancé</span><span class="texte">Prise de rendez-vous en 4 étapes, créneaux libres, carte cadeau, design soigné.</span>
+  <span class="voir">Voir la démo</span>
+</a></div>
+  </div></section>
+  <section id="styles"><div class="cadre">
+    <h2>Choisissez une ambiance</h2>
+    <p class="intro">Le même restaurant présenté dans treize styles. Le style choisi s'applique à la formule de votre choix.</p>
+    <div class="grille"><a class="carte" href="styles/01-glassmorphism/index.html">
+  <img src="apercus/01-glassmorphism.jpg" alt="Aperçu sur téléphone : Glassmorphism" width="360" height="620" loading="lazy">
+  <span class="sur">01</span><span class="titre">Glassmorphism</span><span class="texte">Idéal : carte et formules mises en avant</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="styles/02-neo-brutalisme/index.html">
+  <img src="apercus/02-neo-brutalisme.jpg" alt="Aperçu sur téléphone : Néo-brutalisme" width="360" height="620" loading="lazy">
+  <span class="sur">02</span><span class="titre">Néo-brutalisme</span><span class="texte">Idéal : restaurant qui a du caractère, street-food, bar</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="styles/03-editorial/index.html">
+  <img src="apercus/03-editorial.jpg" alt="Aperçu sur téléphone : Éditorial" width="360" height="620" loading="lazy">
+  <span class="sur">03</span><span class="titre">Éditorial</span><span class="texte">Idéal : restaurant qui raconte une histoire, blog de recettes</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="styles/04-bordure-lumineuse/index.html">
+  <img src="apercus/04-bordure-lumineuse.jpg" alt="Aperçu sur téléphone : Bordure lumineuse" width="360" height="620" loading="lazy">
+  <span class="sur">04</span><span class="titre">Bordure lumineuse</span><span class="texte">Idéal : mettre en avant un plat signature ou une offre</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="styles/05-luxe-sombre/index.html">
+  <img src="apercus/05-luxe-sombre.jpg" alt="Aperçu sur téléphone : Luxe sombre" width="360" height="620" loading="lazy">
+  <span class="sur">05</span><span class="titre">Luxe sombre</span><span class="texte">Idéal : restaurant gastronomique, menu dégustation</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="styles/06-neumorphisme/index.html">
+  <img src="apercus/06-neumorphisme.jpg" alt="Aperçu sur téléphone : Neumorphisme" width="360" height="620" loading="lazy">
+  <span class="sur">06</span><span class="titre">Neumorphisme</span><span class="texte">Idéal : appli de commande, borne, réglages de réservation</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="styles/07-minimalisme/index.html">
+  <img src="apercus/07-minimalisme.jpg" alt="Aperçu sur téléphone : Minimalisme" width="360" height="620" loading="lazy">
+  <span class="sur">07</span><span class="titre">Minimalisme</span><span class="texte">Idéal : carte courte, restaurant qui veut aller à l'essentiel</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="styles/08-grande-typo/index.html">
+  <img src="apercus/08-grande-typo.jpg" alt="Aperçu sur téléphone : Grande typographie" width="360" height="620" loading="lazy">
+  <span class="sur">08</span><span class="titre">Grande typographie</span><span class="texte">Idéal : restaurant qui veut une identité forte, comptoir branché</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="styles/09-bento/index.html">
+  <img src="apercus/09-bento.jpg" alt="Aperçu sur téléphone : Bento" width="360" height="620" loading="lazy">
+  <span class="sur">09</span><span class="titre">Bento</span><span class="texte">Idéal : tout voir d'un coup d'œil : formules, horaires, plats</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="styles/10-brutalisme/index.html">
+  <img src="apercus/10-brutalisme.jpg" alt="Aperçu sur téléphone : Brutalisme" width="360" height="620" loading="lazy">
+  <span class="sur">10</span><span class="titre">Brutalisme</span><span class="texte">Idéal : adresse qui veut se démarquer, bar à vins, cantine</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="styles/11-soft-ui/index.html">
+  <img src="apercus/11-soft-ui.jpg" alt="Aperçu sur téléphone : Soft UI" width="360" height="620" loading="lazy">
+  <span class="sur">11</span><span class="titre">Soft UI</span><span class="texte">Idéal : restaurant familial, brunch, adresse accueillante</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="styles/12-assiette-qui-tourne/index.html">
+  <img src="apercus/12-assiette-qui-tourne.jpg" alt="Aperçu sur téléphone : Assiette qui tourne" width="360" height="620" loading="lazy">
+  <span class="sur">12</span><span class="titre">Assiette qui tourne</span><span class="texte">Idéal : faire découvrir les plats signature, page d'accueil marquante</span>
+  <span class="voir">Voir la démo</span>
+</a><a class="carte" href="styles/13-ingredients/index.html">
+  <img src="apercus/13-ingredients.jpg" alt="Aperçu sur téléphone : Ingrédients qui s'assemblent" width="360" height="620" loading="lazy">
+  <span class="sur">13</span><span class="titre">Ingrédients qui s'assemblent</span><span class="texte">Idéal : raconter une recette, mettre en avant le fait maison</span>
+  <span class="voir">Voir la démo</span>
+</a></div>
+  </div></section>
+</main>
+<footer id="contact"><div class="cadre">
+  <p>Les entreprises, coordonnées et prix montrés dans ces exemples sont fictifs.</p>
+  <p>Contact : <a href="mailto:gabriel.lecerf1206@gmail.com">gabriel.lecerf1206@gmail.com</a> · <a href="../">Mon portfolio</a></p>
+</div></footer>
+</body>
+</html>
