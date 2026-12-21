@@ -41,6 +41,15 @@ window.PORTFOLIO = {
         { src: "media/maisons/blender/maison_solide.jpg", legende: "La scène complète dans Blender" },
         { src: "media/maisons/blender/maison_materiaux.jpg", legende: "Aperçu des matériaux" }
       ],
+      // photos de la vraie maquette, imprimée en 3D à partir du même modèle
+      imprime: {
+        texte: "La même maison, sortie de l'imprimante 3D en maquette sur son socle gravé « La Maison » : façades en pierre, lucarnes, véranda et cour pavée.",
+        photos: [
+          { src: "media/imprime/maison_1.jpg", legende: "Façade avant et socle gravé" },
+          { src: "media/imprime/maison_2.jpg", legende: "Arrière : véranda et extension" },
+          { src: "media/imprime/maison_3.jpg", legende: "Pignon et lucarnes" }
+        ]
+      },
       video: null
     },
     {
@@ -99,7 +108,15 @@ window.PORTFOLIO = {
         { src: "media/4l/4L_1968_FILAMENT_sur_socle.jpg", legende: "Sur son socle" },
         { src: "media/4l/4L_1968_avant_apres_renforts.jpg", legende: "Avant / après renforts" }
       ],
-      aVenir: "Photos de la maquette imprimée : bientôt"
+      imprime: {
+        texte: "La maquette imprimée, sur son socle gravé « Renault 4L » : calandre, plaque, rétroviseur et enjoliveurs restent lisibles à l'échelle 1:24.",
+        photos: [
+          { src: "media/imprime/4l_1.jpg", legende: "Trois-quarts avant" },
+          { src: "media/imprime/4l_2.jpg", legende: "Profil" },
+          { src: "media/imprime/4l_3.jpg", legende: "Trois-quarts arrière" },
+          { src: "media/imprime/4l_4.jpg", legende: "Face avant : calandre et plaque" }
+        ]
+      }
     }
   ],
 

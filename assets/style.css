@@ -290,3 +290,9 @@ body::before { content: ""; position: fixed; inset: -40px; z-index: -1; pointer-
 .nav nav a.nav-contact { color: var(--acc); font-weight: 600; }
 .nav.sur-noir nav a.nav-contact { color: var(--acc); }
 @media (max-width: 600px) { .contact-bloc { padding: 22px 18px; } .contact-actions .bouton { flex: 1 1 100%; justify-content: center; } }
+
+/* ---------- photos des maquettes imprimées ---------- */
+.imprime-texte { margin: -4px 0 16px; color: var(--mute); max-width: 720px; }
+.imprime-photos .galerie { grid-template-columns: repeat(var(--nb, 4), 1fr); }
+@media (max-width: 900px) { .imprime-photos .galerie { grid-template-columns: repeat(2, 1fr); } }
+.imprime-photos .galerie figure { aspect-ratio: 4/3; background: #e4e5e7; }

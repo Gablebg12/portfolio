@@ -100,6 +100,8 @@
     if (m.video) corps.append(h("h4", { class: "sous-titre" }, m.video.titre || "Vidéo"), boucle({ ...m.video, titre: null }));
     if (m.galerie) corps.append(h("h4", { class: "sous-titre" }, "Rendus"), galerie(m.galerie));
     if (m.aVenir) corps.append(h("div", { class: "a-venir" }, m.aVenir));
+    if (m.imprime) corps.append(h("h4", { class: "sous-titre" }, "Imprimée en 3D"), h("p", { class: "imprime-texte" }, m.imprime.texte),
+      h("div", { class: "imprime-photos", style: `--nb:${m.imprime.photos.length}` }, galerie(m.imprime.photos)));
     bloc.append(corps);
     liste3d.append(bloc);
   }
