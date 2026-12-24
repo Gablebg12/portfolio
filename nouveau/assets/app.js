@@ -55,7 +55,7 @@ const APPLIS = [
     { id: "jeu", nom: "Bande-annonce", page: () => [...tete(J.titre, J.accroche), video(J.trailer), h("p", { class: "fort" }, h("strong", {}, J.pointFort.titre), " ", J.pointFort.texte)] },
     { id: "combat", nom: "Le jeu", page: () => [...tete("Le jeu"), ...paras(J.description), chiffres(J.chiffres), h("ul", { class: "points" }, J.fonctions.map(f => h("li", {}, f))), tags(J.tags)] },
     { id: "captures", nom: "Captures", page: () => [...tete("Captures"), photos(J.captures)] }] },
-  { nom: V.titre, icone: '<path d="M3 16.500v-4l2.500-1 2.500-4.500h7l3 4.500 3 1v4h-2.500M9.500 16.500h5M3 16.500h1.500M11.500 7v4.500M6 11.500h11.500"/><circle cx="7" cy="16.500" r="2.300"/><circle cx="17" cy="16.500" r="2.300"/>', image: V.vignette, large: true, onglets: [
+  { nom: V.titre, icone: '<path d="M3 16.500v-4l2.500-1 2.500-4.500h7l3 4.500 3 1v4h-2.500M9.500 16.500h5M3 16.500h1.500M11.500 7v4.500M6 11.500h11.500"/><circle cx="7" cy="16.500" r="2.300"/><circle cx="17" cy="16.500" r="2.300"/>', image: V.vignette, onglets: [
     { id: "vehicules", nom: "Le logiciel", page: () => [duo(maquette(V.glb, .35), ...tete(V.titre, V.accroche), ...paras(V.description), chiffres(V.chiffres)), titre("Ce qu'il en sort"), h("div", { class: "photos une" }, photos([V.six]).firstChild), tags(V.tags)] },
     { id: "bornes", nom: "Les six étapes", page: () => [...tete("De l'idée à la maquette"), etapes(V.etapes), titre("Dans le logiciel"), photos(V.captures)] }] },
   { nom: "Animation", icone: '<path d="M3 10h18v10H3zM3 10l1-5 17-2 .5 4zM8.5 4.3L11 9M14 3.6L16.500 8.300"/>', image: F.episode.poster, onglets: [
@@ -115,7 +115,7 @@ $(".demarrage p").textContent = $(".postit strong").textContent = P.identite.nom
 for (const a of APPLIS) {
   const ouvrir = e => { const b = e.currentTarget; choisir(b, () => !TEL && a === ouverte && b.parentElement.id === "barre" ? aller(null) : aller(a.dernier || a.onglets[0].id)); };
   if (TEL) {                                                 // les projets en grand avec leur image, le reste dans le dock
-    a.tache = h("button", { type: "button", class: a.large && "large", onclick: ouvrir }, a.image ? h("img", { src: a.image, alt: "" }) : svg(a.icone), h("span", {}, a.nom));
+    a.tache = h("button", { type: "button", onclick: ouvrir }, a.image ? h("img", { src: a.image, alt: "" }) : svg(a.icone), h("span", {}, a.nom));
     $(a.image ? "#icones" : "#barre").append(a.tache); continue;
   }
   a.tache = h("button", { type: "button", onclick: ouvrir, "aria-label": a.nom }, svg(a.icone), h("span", {}, a.nom));
