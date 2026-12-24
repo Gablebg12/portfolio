@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gabriel Lecerf · Portfolio</title>
+  <meta name="description" content="Allume l'écran de Gabriel Lecerf et ouvre ses projets : maisons 3D, jeu vidéo, séries d'animation et automatisation.">
+  <meta name="theme-color" content="#160d0c">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+  <script>/* Téléphone ou ordinateur ? C'est l'APPAREIL qui décide, jamais la taille de la fenêtre.
+       Téléphones et tablettes : interface téléphone. Tout le reste : interface ordinateur. Pour voir le téléphone sur un PC : ajouter ?telephone à l'adresse. */
+    const ua = navigator.userAgent;
+    const surTelephone = /[?&]telephone\b/.test(location.search) || /Android|iPhone|iPad|iPod|Mobile/i.test(ua)
+      || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || (!/Windows/.test(ua) && matchMedia("(pointer: coarse)").matches);
+    document.documentElement.classList.toggle("tel", surTelephone);
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='4' width='28' height='20' rx='3' fill='%232446d8'/><path d='M12 9l8 5-4 1-2 4z' fill='%23fff'/><rect x='10' y='26' width='12' height='3' rx='1' fill='%23ece6d8'/></svg>">
+</head>
+<body class="eteint">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div class="moniteur" id="moniteur">
+    <div class="ecran" id="ecran">
+      <main class="systeme" id="systeme" inert>
+        <div class="etat" id="etat"></div>
+        <h1 class="fond"><span id="prenom"></span><span id="nom"></span><small id="role"></small></h1>
+        <nav class="icones" id="icones" aria-label="Applications"></nav>
+        <section class="fenetre" id="fenetre" hidden>
+          <div class="cadre">
+            <strong class="nom-appli" id="nom-appli"></strong>
+            <div class="onglets" id="onglets" role="tablist"></div>
+            <button type="button" id="agrandir" class="outil"></button>
+            <button type="button" id="fermer" class="outil" aria-label="Fermer la fenêtre"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+          </div>
+          <article class="page" id="page" role="tabpanel" tabindex="-1"></article>
+          <button type="button" class="accueil" id="accueil" aria-label="Retour à l'accueil"><i></i></button>
+        </section>
+        <footer class="barre"><nav id="barre" aria-label="Barre des tâches"></nav><time id="heure"></time><button type="button" id="eteindre" aria-label="Éteindre l'ordinateur"><svg viewBox="0 0 16 16"><path d="M8 2v6M4.6 4.2a5.2 5.2 0 1 0 6.8 0"/></svg></button></footer>
+      </main>
+      <div class="demarrage" aria-hidden="true"><p></p><i></i></div>
+      <div class="noir" id="noir"><div class="postit"><strong></strong><span id="invite">Mon portfolio est là-dedans. Appuie sur le bouton pour l'allumer.</span><svg viewBox="0 0 40 40"><path d="M6 6c16 0 24 8 25 27M22 25l9 9 7-11"/></svg></div></div>
+      <div class="curseur" id="curseur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l15 12-7 .8L8.4 21z"/></svg></div>
+    </div>
+    <button type="button" class="marche" id="marche" aria-label="Allumer l'ordinateur"><i></i></button>
+  </div>
+
+  <dialog id="loupe"><button type="button" aria-label="Fermer l'image">✕</button><figure><img alt=""><figcaption></figcaption></figure></dialog>
+
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+    } }
+  </script>
+  <script src="data/projets.js"></script>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

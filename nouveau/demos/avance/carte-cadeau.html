@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte cadeau | Ravel, coiffure et soins</title>
+<meta name="description" content="Offrez une carte cadeau du salon Ravel à Laval, d'un montant libre ou pour une prestation.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.ravel-coiffure.fr/carte-cadeau.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Carte cadeau | Ravel, coiffure et soins">
+<meta property="og:description" content="Offrez une carte cadeau du salon Ravel à Laval, d'un montant libre ou pour une prestation.">
+<meta property="og:image" content="https://www.ravel-coiffure.fr/img/partage.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#f4f1ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="polices/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<div class="demo">Site de démonstration : l'entreprise, les coordonnées et les tarifs sont fictifs.</div>
+<header class="entete">
+  <div class="entete-in">
+    <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu-plein"><svg class="ico ico-ouvrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ico ico-fermer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Menu</span></button>
+    <a class="logo" href="index.html" aria-label="Ravel, coiffure et soins, accueil"><span class="logo-nom">Ravel</span><span class="logo-sous">Coiffure et soins</span></a>
+    <a class="lien-resa" href="reservation.html"><span class="long">Prendre rendez-vous</span><span class="court">Réserver</span></a>
+  </div>
+</header>
+<div class="menu-plein" id="menu-plein" hidden>
+  <div class="menu-in">
+    <nav aria-label="Navigation principale">
+      <ol><li><a href="index.html"><small>01</small>Accueil</a></li><li><a href="prestations.html"><small>02</small>Prestations</a></li><li><a href="maison.html"><small>03</small>La maison</a></li><li><a href="reservation.html"><small>04</small>Réserver</a></li><li><a href="carte-cadeau.html" aria-current="page"><small>05</small>Carte cadeau</a></li></ol>
+    </nav>
+    <div class="menu-infos">
+      <p class="statut" data-statut><span class="pastille"></span><span data-statut-texte>Du mardi au samedi</span></p>
+      <p>4 rue de la Paix<br>53000 Laval</p>
+      <p><a href="tel:+33261917214">02 61 91 72 14</a><br><a href="mailto:salon@ravel-coiffure.fr">salon@ravel-coiffure.fr</a></p>
+      <p><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+  </div>
+</div>
+<main id="contenu">
+
+<section class="titre-page cadre">
+  <p class="etiquette"><span>05</span>Carte cadeau</p>
+  <h1 class="titre-xl">Offrir <em>un rendez‑vous</em></h1>
+  <p class="chapo">Valable 12 mois sur toutes les prestations et les produits du salon. Envoyée par e-mail ou à retirer au salon dans une pochette.</p>
+</section>
+<section class="bloc bloc-serre cadre cadeau" data-cadeau>
+  <form class="cadeau-form" novalidate>
+    <fieldset>
+      <legend class="titre-m">Le montant</legend>
+      <div class="montants">
+        <label class="pastille-choix"><input type="radio" name="montant" value="40"><span>40 €</span></label><label class="pastille-choix"><input type="radio" name="montant" value="60" checked><span>60 €</span></label><label class="pastille-choix"><input type="radio" name="montant" value="90"><span>90 €</span></label><label class="pastille-choix"><input type="radio" name="montant" value="150"><span>150 €</span></label>
+        <label class="pastille-choix"><input type="radio" name="montant" value="libre"><span>Autre</span></label>
+      </div>
+      <div class="champ" data-libre hidden><label for="libre">Montant libre (de 20 à 500 €)</label><input id="libre" type="number" min="20" max="500" step="5" inputmode="numeric"></div>
+      <div class="champ"><label for="presta-cadeau">Ou une prestation précise <span class="facultatif">(facultatif)</span></label>
+        <select id="presta-cadeau" name="prestation"><option value="">Montant libre d'utilisation</option><option value="coupe-courte" data-prix="52">Coupe et coiffage, cheveux courts (52 €)</option><option value="coupe-longue" data-prix="64">Coupe et coiffage, cheveux longs (64 €)</option><option value="coupe-homme" data-prix="34">Coupe homme et finition (34 €)</option><option value="brushing" data-prix="38">Brushing ou ondulations (38 €)</option><option value="chignon" data-prix="85">Chignon et coiffure de cérémonie (dès 85 €)</option><option value="racines" data-prix="72">Couleur racines et brushing (72 €)</option><option value="balayage" data-prix="145">Balayage et patine (dès 145 €)</option><option value="gloss" data-prix="42">Gloss de brillance (42 €)</option><option value="soin-profond" data-prix="48">Rituel de soin profond (48 €)</option><option value="massage" data-prix="28">Massage du cuir chevelu (28 €)</option></select></div>
+    </fieldset>
+    <fieldset>
+      <legend class="titre-m">Le message</legend>
+      <div class="champs-2">
+        <div class="champ"><label for="pour">Pour</label><input id="pour" name="pour" maxlength="30" required placeholder="Camille"></div>
+        <div class="champ"><label for="de">De la part de</label><input id="de" name="de" maxlength="30" required placeholder="Léa"></div>
+      </div>
+      <div class="champ"><label for="mot">Un mot <span class="facultatif">(120 caractères)</span></label><textarea id="mot" name="message" rows="2" maxlength="120" placeholder="Joyeux anniversaire !"></textarea></div>
+    </fieldset>
+    <fieldset>
+      <legend class="titre-m">La remise</legend>
+      <label class="option"><input type="radio" name="remise" value="email" checked><span>Par e-mail, à imprimer ou à transférer</span></label>
+      <label class="option"><input type="radio" name="remise" value="salon"><span>À retirer au salon, dans une pochette</span></label>
+      <div class="champs-2">
+        <div class="champ"><label for="cc-email">Votre e-mail</label><input id="cc-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="champ"><label for="cc-tel">Votre téléphone</label><input id="cc-tel" name="telephone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <p class="mention">Le salon vous envoie ensuite un lien de paiement sécurisé. La carte est valable 12 mois. <a href="cgu.html">Conditions</a>.</p>
+    </fieldset>
+    <p class="resa-erreur" role="alert"></p>
+    <button type="submit" class="btn">Commander la carte</button>
+    <p class="cadeau-ok" role="status" hidden></p>
+  </form>
+  <div class="cadeau-apercu-zone">
+    <p class="pied-titre">Aperçu</p>
+    <div class="carte-apercu" aria-live="polite">
+      <p class="ca-marque">Ravel</p>
+      <p class="ca-sous">Carte cadeau</p>
+      <p class="ca-valeur" data-ca-valeur>60 €</p>
+      <p class="ca-pour">Pour <span data-ca-pour>Camille</span></p>
+      <p class="ca-mot" data-ca-mot>Joyeux anniversaire !</p>
+      <p class="ca-de">De la part de <span data-ca-de>Léa</span></p>
+      <p class="ca-bas">4 rue de la Paix, Laval · valable 12 mois</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <div class="pied-grille">
+      <div>
+        <p class="pied-titre">Le salon</p>
+        <p>4 rue de la Paix<br>53000 Laval</p>
+        <p><a href="tel:+33261917214">02 61 91 72 14</a><br><a href="mailto:salon@ravel-coiffure.fr">salon@ravel-coiffure.fr</a></p>
+        <p><a href="https://www.openstreetmap.org/directions?to=48.0724%2C-0.7701#map=16/48.0724/-0.7701" target="_blank" rel="noopener">Itinéraire</a> · <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+      <div>
+        <p class="pied-titre">Horaires</p>
+        <table class="horaires" data-horaires='{&quot;lun&quot;:[],&quot;mar&quot;:[[&quot;09:30&quot;,&quot;19:00&quot;]],&quot;mer&quot;:[[&quot;09:30&quot;,&quot;19:00&quot;]],&quot;jeu&quot;:[[&quot;09:30&quot;,&quot;20:30&quot;]],&quot;ven&quot;:[[&quot;09:30&quot;,&quot;19:00&quot;]],&quot;sam&quot;:[[&quot;09:00&quot;,&quot;17:00&quot;]],&quot;dim&quot;:[]}'>
+  <caption class="sr">Horaires d'ouverture</caption>
+  <tbody><tr data-jour="lun"><th scope="row">Lundi</th><td>Fermé</td></tr><tr data-jour="mar"><th scope="row">Mardi</th><td>9h30 - 19h</td></tr><tr data-jour="mer"><th scope="row">Mercredi</th><td>9h30 - 19h</td></tr><tr data-jour="jeu"><th scope="row">Jeudi</th><td>9h30 - 20h30</td></tr><tr data-jour="ven"><th scope="row">Vendredi</th><td>9h30 - 19h</td></tr><tr data-jour="sam"><th scope="row">Samedi</th><td>9h - 17h</td></tr><tr data-jour="dim"><th scope="row">Dimanche</th><td>Fermé</td></tr></tbody>
+</table>
+      </div>
+      <div>
+        <p class="pied-titre">Pages</p>
+        <p class="pied-liens"><a href="index.html">Accueil</a><a href="prestations.html">Prestations</a><a href="maison.html">La maison</a><a href="reservation.html">Réserver</a><a href="carte-cadeau.html">Carte cadeau</a></p>
+      </div>
+      <div>
+        <p class="pied-titre">Informations</p>
+        <p class="pied-liens"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgu.html">Conditions d'utilisation</a></p>
+      </div>
+    </div>
+    <p class="pied-marque" aria-hidden="true">Ravel</p>
+  </div>
+</footer>
+<a class="resa-flottant" href="reservation.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="1.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg>Réserver</a>
+<script type="application/json" id="donnees">{"horaires":{"lun":[],"mar":[["09:30","19:00"]],"mer":[["09:30","19:00"]],"jeu":[["09:30","20:30"]],"ven":[["09:30","19:00"]],"sam":[["09:00","17:00"]],"dim":[]},"pas":15,"jours":21,"action":"","categories":[{"id":"coupe","titre":"Coupe et coiffage"},{"id":"couleur","titre":"Couleur et lumière"},{"id":"soin","titre":"Soins du cheveu"}],"prestations":[{"id":"coupe-courte","cat":"coupe","nom":"Coupe et coiffage, cheveux courts","duree":45,"prix":52},{"id":"coupe-longue","cat":"coupe","nom":"Coupe et coiffage, cheveux longs","duree":60,"prix":64},{"id":"coupe-homme","cat":"coupe","nom":"Coupe homme et finition","duree":30,"prix":34},{"id":"brushing","cat":"coupe","nom":"Brushing ou ondulations","duree":40,"prix":38},{"id":"chignon","cat":"coupe","nom":"Chignon et coiffure de cérémonie","duree":75,"prix":85,"des":true},{"id":"racines","cat":"couleur","nom":"Couleur racines et brushing","duree":90,"prix":72},{"id":"balayage","cat":"couleur","nom":"Balayage et patine","duree":150,"prix":145,"des":true},{"id":"gloss","cat":"couleur","nom":"Gloss de brillance","duree":45,"prix":42},{"id":"soin-profond","cat":"soin","nom":"Rituel de soin profond","duree":45,"prix":48},{"id":"massage","cat":"soin","nom":"Massage du cuir chevelu","duree":25,"prix":28},{"id":"diagnostic","cat":"soin","nom":"Diagnostic offert (premier rendez-vous)","duree":15,"prix":0}],"equipe":[{"id":"solene","nom":"Solène Ravel","jours":["mar","mer","jeu","ven","sam"],"cats":["coupe","couleur","soin"]},{"id":"theo","nom":"Théo Marchal","jours":["mar","jeu","ven","sam"],"cats":["coupe","soin"]},{"id":"malik","nom":"Malik Dorval","jours":["mer","jeu","ven","sam"],"cats":["coupe","soin"]}],"salon":{"nom":"Ravel, coiffure et soins","adresse":"4 rue de la Paix, 53000 Laval","telephone":"02 61 91 72 14"}}</script>
+<script src="site.js" defer></script>
+</body>
+</html>

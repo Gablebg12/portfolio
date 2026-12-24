@@ -1,0 +1,100 @@
+/* 06 Neumorphisme */
+@font-face { font-family: "Nunito"; src: url(polices/nunito-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url(polices/nunito-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+:root { --fond: #e6e9ef; --texte: #2f3542; --doux: #6b7385; --accent: #e0703c; --clair: #ffffff; --ombre: #b8bec9; --titre: "Nunito", system-ui, sans-serif; --corps: "Nunito", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 600 16.5px/1.6 var(--corps); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-weight: 800; line-height: 1.1; margin: 0 0 .5em; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.4rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+h3 { font-size: 1.15rem; display: flex; gap: 10px; align-items: center; }
+p { margin: 0 0 1em; }
+.ico { width: 18px; height: 18px; flex: none; }
+.demo { margin: 0; text-align: center; font-size: .76rem; padding: 6px; color: var(--doux); }
+
+/* Les deux matières : en relief et creusé */
+.relief { background: var(--fond); box-shadow: -8px -8px 18px var(--clair), 8px 8px 18px var(--ombre); border-radius: 22px; }
+.relief-creux { background: var(--fond); box-shadow: inset -5px -5px 10px var(--clair), inset 5px 5px 10px var(--ombre); border-radius: 16px; }
+
+.tete, .hero, .bloc, .pied { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+.tete { display: flex; align-items: center; gap: 16px; padding: 22px 0; }
+.logo { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; text-decoration: none; font-weight: 800; color: var(--accent); }
+.logo-nom { margin: 0 auto 0 0; font-weight: 800; font-size: 1.15rem; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; border-radius: 14px; text-decoration: none; font-weight: 800; color: var(--accent); transition: box-shadow .2s, transform .15s; }
+.btn:hover { box-shadow: -4px -4px 10px var(--clair), 4px 4px 10px var(--ombre); }
+.btn:active { box-shadow: inset -4px -4px 8px var(--clair), inset 4px 4px 8px var(--ombre); transform: scale(.98); }
+
+.hero { display: grid; gap: 40px; align-items: center; min-height: calc(100svh - 120px); padding: 24px 0 64px; }
+@media (min-width: 960px) { .hero { grid-template-columns: 1fr 1.1fr; gap: 56px; } }
+.chapo { color: var(--doux); font-size: 1.08rem; }
+.statut { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; margin-top: 12px; color: var(--doux); }
+.pastille { width: 10px; height: 10px; border-radius: 50%; background: #aab; }
+.est-ouvert .pastille { background: #49b675; } .est-ferme .pastille { background: var(--accent); }
+.panneaux { display: grid; gap: 28px; }
+@media (min-width: 640px) { .panneaux { grid-template-columns: 1fr 1fr; } }
+.panneau { padding: 26px; }
+.mini { font-size: .85rem; color: var(--doux); }
+.cadran { width: 168px; height: 168px; border-radius: 50%; margin: 8px auto 22px; display: grid; place-items: center; }
+.cadran-in { width: 120px; height: 120px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.cadran-in strong { font-size: 1.9rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.cadran-in span { font-size: .72rem; color: var(--doux); }
+.boutons { display: flex; justify-content: center; gap: 16px; }
+.rond { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px; color: var(--texte); transition: box-shadow .2s; }
+.rond:active { box-shadow: inset -4px -4px 8px var(--clair), inset 4px 4px 8px var(--ombre); }
+
+.reglage { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; cursor: pointer; }
+.reglage input { position: absolute; opacity: 0; }
+.interrupteur { width: 58px; height: 32px; border-radius: 20px; padding: 4px; display: flex; transition: background .25s; }
+.bille { width: 24px; height: 24px; border-radius: 50%; box-shadow: -3px -3px 6px var(--clair), 3px 3px 6px var(--ombre); transition: transform .25s cubic-bezier(.3,1.4,.5,1), background .25s; }
+.reglage input:checked + .interrupteur .bille { transform: translateX(26px); background: var(--accent); }
+.reglage input:focus-visible + .interrupteur { outline: 2px solid var(--accent); outline-offset: 3px; }
+.compte { margin: 14px 0 0; padding: 12px 16px; text-align: center; color: var(--doux); }
+.compte span { color: var(--accent); font-weight: 800; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+
+.bloc { padding: 72px 0; }
+.plats { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 22px; }
+@media (min-width: 760px) { .plats { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .plats { grid-template-columns: repeat(3, 1fr); } }
+.plat { padding: 20px 22px; display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; transition: opacity .35s, filter .35s, transform .35s; }
+.plat-rub { grid-column: 1 / -1; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--doux); }
+.plat-prix { padding: 6px 12px; color: var(--accent); font-weight: 800; white-space: nowrap; border-radius: 12px; }
+.plat.eteint { opacity: .35; filter: grayscale(1); transform: scale(.98); }
+
+.duo { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 900px) { .duo { grid-template-columns: .9fr 1.1fr; gap: 56px; } }
+.rond-photo { border-radius: 50%; padding: 18px; max-width: 420px; margin: 0 auto; width: 100%; }
+.rond-photo img { aspect-ratio: 1; object-fit: cover; clip-path: circle(35.4%); transform: scale(1.4); }
+.panneau-texte { padding: 32px; } .panneau-texte p { color: var(--doux); }
+
+.trio { display: grid; gap: 26px; }
+@media (min-width: 900px) { .trio { grid-template-columns: repeat(3, 1fr); } }
+.carte-info { padding: 26px; }
+.horaires { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.horaires th { text-align: left; color: var(--doux); font-weight: 600; padding: 5px 0; } .horaires td { text-align: right; padding: 5px 0; }
+.horaires .aujourdhui th, .horaires .aujourdhui td { color: var(--accent); font-weight: 800; }
+.horaires-note { font-size: .8rem; color: var(--doux); margin-top: 8px; }
+.numero { font-size: 1.5rem; font-weight: 800; }
+.pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 32px 0 48px; color: var(--doux); font-size: .9rem; }
+.pied p { margin: 0; } .liens { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* ---- Ajouté à chaque style : pages légales, lien d'évitement, accessibilité ----
+   Chaque style définit --fond, --texte, --accent, --titre (police des titres), --corps (police du texte). */
+.evitement { position: absolute; left: -999px; top: 8px; z-index: 100; background: #fff; color: #111; padding: 8px 12px; }
+.evitement:focus { left: 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+[hidden] { display: none !important; }
+body.page-legale { background: var(--fond, #fff); color: var(--texte, #111); font-family: var(--corps, system-ui, sans-serif); margin: 0; }
+.legal-tete { max-width: 820px; margin: 0 auto; padding: 24px 16px; border-bottom: 1px solid color-mix(in srgb, var(--texte, #111) 18%, transparent); }
+.legal-tete a { font-family: var(--titre, inherit); font-size: 1.4rem; text-decoration: none; color: inherit; }
+.texte-legal { max-width: 820px; margin: 0 auto; padding: 40px 16px 80px; line-height: 1.65; }
+.texte-legal h1 { font-family: var(--titre, inherit); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 .4em; }
+.texte-legal h2 { font-family: var(--titre, inherit); font-size: 1.35rem; margin: 1.8em 0 .5em; }
+.texte-legal a { color: inherit; }
+.texte-legal .maj { opacity: .7; font-size: .9rem; }
+.texte-legal .tableau-defile { overflow-x: auto; }
+.texte-legal table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .92rem; }
+.texte-legal th, .texte-legal td { border: 1px solid color-mix(in srgb, var(--texte, #111) 22%, transparent); padding: 8px 10px; text-align: left; vertical-align: top; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

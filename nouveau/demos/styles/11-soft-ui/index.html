@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Ardoise | Restaurant à Laval · style Soft UI</title>
+<meta name="description" content="Cuisine de saison dans le vieux Laval. Midi et soir, du mardi au samedi. Menu du midi dès 21 €, carte le soir, produits de Mayenne et de Sarthe.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.maison-ardoise.fr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maison Ardoise | Restaurant à Laval · style Soft UI">
+<meta property="og:description" content="Cuisine de saison dans le vieux Laval. Midi et soir, du mardi au samedi. Menu du midi dès 21 €, carte le soir, produits de Mayenne et de Sarthe.">
+<meta property="og:image" content="https://www.maison-ardoise.fr/img/partage.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="polices/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Maison Ardoise","telephone":"02 61 91 58 30","email":"table@maison-ardoise.fr","url":"https://www.maison-ardoise.fr","image":"https://www.maison-ardoise.fr/img/partage.jpg","address":{"@type":"PostalAddress","streetAddress":"9 rue des Orfèvres","postalCode":"53000","addressLocality":"Laval","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":48.0693,"longitude":-0.7724},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"12:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"19:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"12:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"19:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"12:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"19:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"12:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"19:00","closes":"22:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"12:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"19:00","closes":"22:30"}],"servesCuisine":"Cuisine française de saison","priceRange":"€€","acceptsReservations":"True","menu":"https://www.maison-ardoise.fr/carte.html"}</script>
+</head>
+<body class="">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<p class="demo">Démonstration de style : restaurant, coordonnées et prix fictifs.</p>
+<header class="tete">
+  <a class="logo" href="#haut"><span class="logo-rond"></span>Maison Ardoise</a>
+  <nav aria-label="Navigation principale"><a href="#choix">La carte</a><a href="#infos">Infos</a></nav>
+  <a class="btn btn-noir" href="tel:+33261915830">Réserver</a>
+</header>
+<main id="contenu">
+  <section class="hero" id="haut">
+    <h1>La cuisine de saison,<br>pour tous les jours.</h1>
+    <p class="chapo">Midi et soir, du mardi au samedi, dans le vieux Laval.</p>
+    <div class="actions"><a class="btn btn-noir" href="tel:+33261915830"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Réserver une table</a><a class="btn btn-gris" href="#choix">Voir la carte</a></div>
+  </section>
+
+  <section class="choix" id="choix">
+    <div class="puces" role="tablist" aria-label="Choisir un moment">
+      <button type="button" role="tab" id="p-midi" aria-controls="pan-midi" aria-selected="true">Le midi</button><button type="button" role="tab" id="p-soir" aria-controls="pan-soir" aria-selected="false" tabindex="-1">Le soir</button><button type="button" role="tab" id="p-vege" aria-controls="pan-vege" aria-selected="false" tabindex="-1">Végétarien</button><button type="button" role="tab" id="p-groupes" aria-controls="pan-groupes" aria-selected="false" tabindex="-1">Groupes</button>
+    </div>
+    <div class="scene">
+      <article class="panneau jaune" role="tabpanel" id="pan-midi" aria-labelledby="p-midi">
+        <div class="panneau-txt"><h2>Le midi</h2><p class="sous">Un menu qui change chaque lundi</p><ul class="mini-liste"><li><b>Entrée</b>Velouté de potimarron, noisettes torréfiées</li><li><b>Plat</b>Joue de porc confite, purée de céleri, jus au cidre</li><li><b>Plat végétarien</b>Risotto d'épeautre aux champignons de Mayenne</li><li><b>Dessert</b>Tarte fine aux pommes, crème crue</li></ul><p class="prix-doux">21 € ou 26 €</p></div>
+        <div class="assiette"><img src="img/rond_artichaut-1600.jpg" srcset="img/rond_artichaut-800.jpg 800w, img/rond_artichaut-1600.jpg 1600w" sizes="(min-width: 900px) 30vw, 60vw" alt="Assiette vue du dessus" width="1200" height="1200" loading="lazy" decoding="async"></div>
+      </article><article class="panneau rose" role="tabpanel" id="pan-soir" aria-labelledby="p-soir" hidden>
+        <div class="panneau-txt"><h2>Le soir</h2><p class="sous">La carte de saison</p><ul class="mini-liste"><li><b>24 €</b>Pavé de saumon, beurre blanc, poireaux fondants</li><li><b>23 €</b>Suprême de volaille fermière, betterave rôtie, jus corsé</li><li><b>29 €</b>Carré d'agneau, légumes de saison, jus au thym</li><li><b>19 €</b>Artichauts rôtis, condiment citron et câpres, sarrasin</li></ul></div>
+        <div class="assiette"><img src="img/rond_volaille-1600.jpg" srcset="img/rond_volaille-800.jpg 800w, img/rond_volaille-1600.jpg 1600w" sizes="(min-width: 900px) 30vw, 60vw" alt="Assiette vue du dessus" width="1600" height="1600" loading="lazy" decoding="async"></div>
+      </article><article class="panneau vert" role="tabpanel" id="pan-vege" aria-labelledby="p-vege" hidden>
+        <div class="panneau-txt"><h2>Végétarien</h2><p class="sous">Toujours plusieurs choix</p><ul class="mini-liste"><li><b>12 €</b>Œuf parfait, crème de cresson, croûtons au beurre noisette</li><li><b>10 €</b>Velouté de potimarron, noisettes torréfiées, huile de courge</li><li><b>19 €</b>Artichauts rôtis, condiment citron et câpres, sarrasin</li><li><b>9 €</b>Tarte fine aux pommes, crème crue de la ferme</li></ul></div>
+        <div class="assiette"><img src="img/rond_artichaut-1600.jpg" srcset="img/rond_artichaut-800.jpg 800w, img/rond_artichaut-1600.jpg 1600w" sizes="(min-width: 900px) 30vw, 60vw" alt="Assiette vue du dessus" width="1200" height="1200" loading="lazy" decoding="async"></div>
+      </article><article class="panneau bleu" role="tabpanel" id="pan-groupes" aria-labelledby="p-groupes" hidden>
+        <div class="panneau-txt"><h2>Groupes</h2><p class="sous">Anniversaires, repas d'équipe</p><p>La salle se privatise pour 20 à 32 personnes, le soir du lundi au samedi et le dimanche midi. Menu unique à composer ensemble, à partir de 42 € par personne.</p><a class="btn btn-noir" href="mailto:table@maison-ardoise.fr">Demander un devis</a></div>
+        <div class="assiette"><img src="img/rond_volaille-1600.jpg" srcset="img/rond_volaille-800.jpg 800w, img/rond_volaille-1600.jpg 1600w" sizes="(min-width: 900px) 30vw, 60vw" alt="Assiette vue du dessus" width="1600" height="1600" loading="lazy" decoding="async"></div>
+      </article>
+      <aside class="panneau-cote rose-pale">
+        <div class="tel-maquette"><p class="tm-titre">Maison Ardoise</p><p class="tm-ligne statut" data-statut><span class="pastille"></span><span data-statut-texte>Ouvert du mardi au samedi</span></p><p class="tm-ligne"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>9 rue des Orfèvres</p><a class="tm-btn" href="tel:+33261915830">Réserver</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bloc" id="infos">
+    <div class="trio">
+      <article class="doux-carte"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></svg>Horaires</h3><table class="horaires" data-horaires='{&quot;lun&quot;:[],&quot;mar&quot;:[[&quot;12:00&quot;,&quot;14:00&quot;],[&quot;19:00&quot;,&quot;22:00&quot;]],&quot;mer&quot;:[[&quot;12:00&quot;,&quot;14:00&quot;],[&quot;19:00&quot;,&quot;22:00&quot;]],&quot;jeu&quot;:[[&quot;12:00&quot;,&quot;14:00&quot;],[&quot;19:00&quot;,&quot;22:00&quot;]],&quot;ven&quot;:[[&quot;12:00&quot;,&quot;14:00&quot;],[&quot;19:00&quot;,&quot;22:30&quot;]],&quot;sam&quot;:[[&quot;12:00&quot;,&quot;14:00&quot;],[&quot;19:00&quot;,&quot;22:30&quot;]],&quot;dim&quot;:[]}'>
+  <caption class="sr">Horaires d'ouverture</caption>
+  <tbody><tr data-jour="lun"><th scope="row">Lundi</th><td>Fermé</td></tr><tr data-jour="mar"><th scope="row">Mardi</th><td>12h - 14h / 19h - 22h</td></tr><tr data-jour="mer"><th scope="row">Mercredi</th><td>12h - 14h / 19h - 22h</td></tr><tr data-jour="jeu"><th scope="row">Jeudi</th><td>12h - 14h / 19h - 22h</td></tr><tr data-jour="ven"><th scope="row">Vendredi</th><td>12h - 14h / 19h - 22h30</td></tr><tr data-jour="sam"><th scope="row">Samedi</th><td>12h - 14h / 19h - 22h30</td></tr><tr data-jour="dim"><th scope="row">Dimanche</th><td>Fermé</td></tr></tbody>
+</table><p class="horaires-note">Dernière commande 30 minutes avant la fermeture. Fermé trois semaines en août.</p></article>
+      <article class="doux-carte"><h3><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Adresse</h3><p>9 rue des Orfèvres, 53000 Laval</p><a class="btn btn-gris" href="https://www.openstreetmap.org/directions?to=48.0693%2C-0.7724#map=16/48.0693/-0.7724" target="_blank" rel="noopener">Itinéraire</a></article>
+      <article class="doux-carte photo"><img src="img/salle-1600.jpg" srcset="img/salle-800.jpg 800w, img/salle-1600.jpg 1600w" sizes="(min-width: 900px) 33vw, 100vw" alt="La salle du restaurant" width="1600" height="2844" loading="lazy" decoding="async"></article>
+    </div>
+  </section>
+</main>
+<footer class="pied"><p>Maison Ardoise · <a href="tel:+33261915830">02 61 91 58 30</a></p><p class="liens"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgu.html">CGU</a></p></footer>
+<script src="site.js" defer></script>
+</body>
+</html>
