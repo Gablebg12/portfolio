@@ -25,10 +25,10 @@ function video(v, vertical) {
   if (son) el.addEventListener("volumechange", () => { son.textContent = el.muted ? "Activer le son" : "Couper le son"; });
   return h("div", { class: "video" + (vertical ? " vertical" : "") }, el, son);
 }
-function maquette(fichier) {
+function maquette(fichier, depart) {
   const etat = h("p", { role: "status" }, "Chargement du modèle…"), b = h("div", { class: "maquette" }, etat);
   // la fenêtre finit de s'ouvrir avant que le modèle se charge : l'ouverture reste fluide
-  new Promise(ok => setTimeout(ok, 420)).then(() => import("./vitrine.js")).then(v => v.montrer(b, fichier)).then(() => { etat.textContent = "Fais glisser pour tourner autour"; }).catch(e => { console.error(e); etat.textContent = "Le modèle 3D n'a pas pu être chargé."; });
+  new Promise(ok => setTimeout(ok, 420)).then(() => import("./vitrine.js")).then(v => v.montrer(b, fichier, depart)).then(() => { etat.textContent = "Fais glisser pour tourner autour"; }).catch(e => { console.error(e); etat.textContent = "Le modèle 3D n'a pas pu être chargé."; });
   return b;
 }
 function eclate({ dossier, nb }, textes) {
@@ -40,7 +40,7 @@ function eclate({ dossier, nb }, textes) {
 }
 
 /* ---------- les applis et leurs onglets ---------- */
-const J = P.jeu, F = P.films, A = P.automatisation, M = P.moi, [maison, longere, quatreL] = P.modeles3d;
+const J = P.jeu, V = P.atelier, F = P.films, A = P.automatisation, M = P.moi, [maison, longere, quatreL] = P.modeles3d;
 const age = Math.floor((Date.now() - new Date(P.identite.naissance)) / 31557600000);
 const lettre = `mailto:${P.identite.email}?subject=${encodeURIComponent("Contact depuis ton portfolio")}`;
 const suite = m => [m.video && [titre(m.video.titre), video(m.video)], m.imprime && [titre("Imprimée en 3D"), h("p", {}, m.imprime.texte), photos(m.imprime.photos)], m.coulisses && [titre("Dans Blender"), photos(m.coulisses)], m.galerie && [titre("Les rendus"), photos(m.galerie)], tags(m.tags)].flat().flat();
@@ -55,6 +55,9 @@ const APPLIS = [
     { id: "jeu", nom: "Bande-annonce", page: () => [...tete(J.titre, J.accroche), video(J.trailer), h("p", { class: "fort" }, h("strong", {}, J.pointFort.titre), " ", J.pointFort.texte)] },
     { id: "combat", nom: "Le jeu", page: () => [...tete("Le jeu"), ...paras(J.description), chiffres(J.chiffres), h("ul", { class: "points" }, J.fonctions.map(f => h("li", {}, f))), tags(J.tags)] },
     { id: "captures", nom: "Captures", page: () => [...tete("Captures"), photos(J.captures)] }] },
+  { nom: V.titre, icone: '<path d="M3 16.500v-4l2.500-1 2.500-4.500h7l3 4.500 3 1v4h-2.500M9.500 16.500h5M3 16.500h1.500M11.500 7v4.500M6 11.500h11.500"/><circle cx="7" cy="16.500" r="2.300"/><circle cx="17" cy="16.500" r="2.300"/>', image: V.vignette, large: true, onglets: [
+    { id: "vehicules", nom: "Le logiciel", page: () => [duo(maquette(V.glb, .35), ...tete(V.titre, V.accroche), ...paras(V.description), chiffres(V.chiffres)), titre("Ce qu'il en sort"), h("div", { class: "photos une" }, photos([V.six]).firstChild), tags(V.tags)] },
+    { id: "bornes", nom: "Les six étapes", page: () => [...tete("De l'idée à la maquette"), etapes(V.etapes), titre("Dans le logiciel"), photos(V.captures)] }] },
   { nom: "Animation", icone: '<path d="M3 10h18v10H3zM3 10l1-5 17-2 .5 4zM8.5 4.3L11 9M14 3.6L16.500 8.300"/>', image: F.episode.poster, onglets: [
     { id: "films", nom: "La Remontada", page: () => [duo(video(F.episode, true), ...tete(F.titre, F.episode.titre), h("p", {}, F.intro), tags(F.tags))] },
     { id: "methode", nom: "Comment je fais", page: () => [...tete("Du scénario à l'épisode"), etapes(F.methode)] }] },
@@ -112,7 +115,7 @@ $(".demarrage p").textContent = $(".postit strong").textContent = P.identite.nom
 for (const a of APPLIS) {
   const ouvrir = e => { const b = e.currentTarget; choisir(b, () => !TEL && a === ouverte && b.parentElement.id === "barre" ? aller(null) : aller(a.dernier || a.onglets[0].id)); };
   if (TEL) {                                                 // les projets en grand avec leur image, le reste dans le dock
-    a.tache = h("button", { type: "button", onclick: ouvrir }, a.image ? h("img", { src: a.image, alt: "" }) : svg(a.icone), h("span", {}, a.nom));
+    a.tache = h("button", { type: "button", class: a.large && "large", onclick: ouvrir }, a.image ? h("img", { src: a.image, alt: "" }) : svg(a.icone), h("span", {}, a.nom));
     $(a.image ? "#icones" : "#barre").append(a.tache); continue;
   }
   a.tache = h("button", { type: "button", onclick: ouvrir, "aria-label": a.nom }, svg(a.icone), h("span", {}, a.nom));

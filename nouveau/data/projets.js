@@ -120,6 +120,36 @@ window.PORTFOLIO = {
     }
   ],
 
+  /* ----- LOGICIEL : ATELIER VÉHICULES ------------------------------------ */
+  atelier: {
+    titre: "Atelier Véhicules",
+    accroche: "Imagine une voiture qui n'a jamais existé, puis imprime-la.",
+    vignette: "media/vehicules/vignette.jpg",
+    glb: "media/atelier/roadster.glb",
+    description: [
+      "Un logiciel Windows que j'ai conçu pour un passionné de véhicules anciens. Il invente ses propres voitures, comme ce roadster anglais avec l'avant d'une Renault 4L, et il obtient les fichiers de la maquette à imprimer, sans connaître la 3D.",
+      "J'ai pensé le parcours pour quelqu'un qui n'est pas du métier : une route avec six bornes, une seule chose à faire à la fois, et de vraies captures de Blender avec des flèches. Gemini dessine la voiture, Claude prépare le modèle et Blender le fabrique.",
+      "Chaque modèle est contrôlé avant l'impression : pièces bien fermées, parties trop fines, place sur le plateau."
+    ],
+    chiffres: [["6", "formes de véhicules"], ["6", "étapes guidées"], ["≈ 1 min", "de fabrication dans Blender"], ["10 à 21 cm", "de long, au choix"]],
+    tags: ["Blender", "Python", "C#", "JavaScript", "Claude", "Gemini", "Impression 3D"],
+    six: { src: "media/vehicules/six.jpg", legende: "Six véhicules inventés, sortis du logiciel" },
+    etapes: [
+      ["Idée", "Un véhicule de départ, ce qu'on change, la couleur, les jantes. Un bouton propose aussi une idée au hasard."],
+      ["Images", "Le logiciel écrit la demande pour Gemini, qui dessine la voiture sous plusieurs angles."],
+      ["Script", "Claude étudie les images et répond avec les instructions pour Blender. Le logiciel vérifie que rien ne manque."],
+      ["Blender", "Des captures fléchées montrent où cliquer, puis le modèle se fabrique tout seul."],
+      ["Résultat", "La voiture tourne à côté de l'image de départ. On coche ce qui ne va pas pour demander une retouche."],
+      ["Imprimer", "Les réglages de l'imprimante, la place sur le plateau, le fil nécessaire et la palette de peinture."]
+    ],
+    captures: [
+      { src: "media/vehicules/idee.jpg", legende: "Idée : décrire la voiture" },
+      { src: "media/vehicules/guide.jpg", legende: "Blender : le guide avec les flèches" },
+      { src: "media/vehicules/resultat.jpg", legende: "Résultat : le modèle à côté de l'image" },
+      { src: "media/vehicules/imprimer.jpg", legende: "Imprimer : réglages, plateau et peinture" }
+    ]
+  },
+
   /* ----- 2. FILMS 3D : un seul épisode + la méthode ------------------------ */
   films: {
     titre: "Séries d'animation foot",

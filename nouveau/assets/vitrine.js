@@ -1,4 +1,4 @@
-/* La visionneuse 3D des maisons, dans la fenêtre « Modèles 3D ». montrer(boite, fichier) y place le modèle ; on le fait tourner en glissant. */
+/* La visionneuse 3D des maisons, dans la fenêtre « Modèles 3D ». montrer(boite, fichier, angle de départ) y place le modèle ; on le fait tourner en glissant. */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
@@ -40,10 +40,10 @@ function creer() {
     m.scale.setScalar(k); m.position.set(-c.x * k, -b.min.y * k, -c.z * k); g.add(m); return g;
   }).catch(e => { delete cache[f]; throw e; });
   new ResizeObserver(() => dessiner()).observe(canvas);
-  return { canvas, charger, mettre(g) { if (vu) pivot.remove(vu); vu = g; if (g) pivot.add(g); tourne = -.5; libre = true; renderer.shadowMap.needsUpdate = true; dessiner(); } };
+  return { canvas, charger, mettre(g, depart = -.5) { if (vu) pivot.remove(vu); vu = g; if (g) pivot.add(g); tourne = depart; libre = true; renderer.shadowMap.needsUpdate = true; dessiner(); } };
 }
-export async function montrer(boite, fichier) {
+export async function montrer(boite, fichier, depart) {
   R ||= creer(); R.mettre(null); boite.prepend(R.canvas);
   const g = await R.charger(fichier);
-  if (boite.isConnected && R.canvas.parentElement === boite) R.mettre(g);
+  if (boite.isConnected && R.canvas.parentElement === boite) R.mettre(g, depart);
 }
