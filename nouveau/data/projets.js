@@ -16,7 +16,7 @@
      { video, affiche, son, vertical }     vidéo en boucle
      { texte: [..] }  { titre, texte, points, etapes, chiffres }
      { angles: [[image, légende], ..] }    galerie
-     { maillage: [[image, légende], ..] }  curseur entre le rendu (image) et le fil de fer (image_fil)
+     { maillage: [[image, légende], ..] }  curseur entre le rendu (image) et le fil de fer (image_fil) ; noms: [a, b] pour comparer autre chose
      { extraits: [[video, titre, phrase], ..] }   { telephone, texte }   { lien: [id, texte] }
    ========================================================================== */
 window.PORTFOLIO = {
@@ -206,25 +206,26 @@ window.PORTFOLIO = {
     { id: "logiciels", nom: "Logiciels", icone: "logiciel",
       phrase: "Un logiciel pour PC et deux applis que j'utilise sur mon téléphone.",
       projets: [
-        { id: "vehicules", nom: "Atelier Véhicules", image: "media/vehicules/six",
+        { id: "vehicules", nom: "Atelier Véhicules", image: "media/vehicules/2cv",
           ligne: "Inventer une voiture qui n'existe pas, puis l'imprimer.",
           outils: "C#, JavaScript, Python, Blender, Gemini, Claude",
           page: [
-            { modele: "media/atelier/roadster.glb", depart: .35, sol: true },
+            { modele: "media/atelier/2cv.glb", depart: .7, sol: true, choix: [["La 2CV coupé", "media/atelier/2cv.glb"], ["Le roadster", "media/atelier/roadster.glb"]] },
             { texte: [
-              "J'ai fait ce logiciel pour un passionné de véhicules anciens qui ne connaît rien à la 3D. Il imagine sa voiture, par exemple un roadster anglais avec l'avant d'une 4L, et il repart avec les fichiers de la maquette à imprimer.",
-              "Le plus dur n'était pas la 3D, c'était de rester simple. Le logiciel suit une route avec six étapes, et n'en demande qu'une à la fois. Quand il faut passer par Blender, il montre une capture d'écran avec une flèche là où cliquer.",
-              "Avant l'impression, il vérifie le modèle : pièces bien fermées, parties trop fines, place sur le plateau."],
-              chiffres: [["6", "formes de véhicules"], ["1 min", "environ pour fabriquer le modèle"], ["10 à 21 cm", "de long, au choix"]] },
-            { titre: "Les six étapes", etapes: [
-              ["Idée", "On part d'un véhicule, on choisit ce qu'on change, la couleur, les jantes. En panne d'idée, un bouton en propose une."],
-              ["Images", "Le logiciel écrit la demande pour Gemini, qui dessine la voiture sous plusieurs angles."],
-              ["Script", "Claude regarde les images et prépare les instructions pour Blender."],
-              ["Blender", "Des captures avec des flèches montrent où cliquer. Le modèle se fabrique tout seul."],
-              ["Résultat", "La voiture tourne à côté de l'image de départ. On coche ce qui ne va pas pour demander une retouche."],
-              ["Imprimer", "Les réglages, la quantité de fil et la palette de peinture."]] },
+              "J'ai créé ce logiciel pour un passionné de véhicules anciens qui ne connaît rien à la 3D. Il imagine sa voiture, par exemple une 2CV coupé avec les phares d'une 4L, et il repart avec les fichiers de la maquette à imprimer.",
+              "Son premier essai sans mon aide m'a beaucoup appris : il s'est perdu d'un site à l'autre, et le modèle ne ressemblait pas assez à l'image. J'ai donc revu le logiciel en profondeur. Il demande désormais un seul geste à la fois, à cocher, et précise toujours où il se fait : dans l'atelier, chez Gemini ou chez Claude.",
+              "Surtout, l'IA voit maintenant ce qu'elle fabrique. Le logiciel pose le contour du modèle sur l'image de départ et mesure les écarts. On redonne cette comparaison à Claude, qui se corrige, et on recommence jusqu'à ce que la ressemblance soit bonne.",
+              "Avant l'impression, le logiciel contrôle aussi la maquette : pièces bien fermées, parties trop fines, place sur le plateau."],
+              chiffres: [["5 essais", "pour cette 2CV"], ["0,6 cm", "d'écart moyen entre cette 2CV et son image, à l'échelle de la vraie voiture"], ["2 min", "environ pour fabriquer la maquette"], ["10 à 21 cm", "de long, au choix"]] },
+            { titre: "De l'image au modèle", noms: ["Image de départ", "Modèle"], maillage: [["media/vehicules/avant", "De trois quarts avant"], ["media/vehicules/arriere", "De trois quarts arrière"]] },
+            { titre: "Les cinq étapes", etapes: [
+              ["Idée", "On part d'un véhicule, on choisit ce que l'on change, la couleur et les jantes. En panne d'idée, un bouton en propose une."],
+              ["Images", "Le logiciel écrit la demande pour Gemini : dessiner la voiture de face, de dos, de profil, de trois quarts et de dessus."],
+              ["Claude", "Claude décrit la voiture à Blender, le logiciel fait un essai et montre ce qu'il faut corriger."],
+              ["Résultat", "La maquette tourne à côté de l'image de départ. On coche ce qui ne va pas pour demander une retouche."],
+              ["Imprimer", "Les gestes devant la machine, les réglages, la quantité de fil et la palette de peinture."]] },
             { titre: "Le logiciel en images", angles: [
-              ["media/vehicules/idee", "On décrit sa voiture"], ["media/vehicules/guide", "Le guide pour Blender"], ["media/vehicules/resultat", "Le modèle à côté de l'image"], ["media/vehicules/imprimer", "Les réglages d'impression"], ["media/vehicules/six", "Six véhicules sortis du logiciel"]] }
+              ["media/vehicules/idee", "On décrit sa voiture"], ["media/vehicules/essais", "L'essai à côté de l'image"], ["media/vehicules/contours", "Le contour du modèle, en rose, posé sur l'image"], ["media/vehicules/resultat", "Le modèle terminé"], ["media/vehicules/imprimer", "Le guide d'impression"], ["media/vehicules/2cv_arriere", "La photo de l'arrière, faite par le logiciel"]] }
           ] },
         { id: "echecs", nom: "Revanche, l'appli d'échecs", image: "media/echecs/apercu",
           ligne: "Elle reprend mes parties et me montre où je me suis trompé.",

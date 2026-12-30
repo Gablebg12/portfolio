@@ -78,12 +78,12 @@ function modele(b, p) {
 
 /* ---------- images : galerie, comparaison avec le fil de fer, agrandissement ---------- */
 function galerie(l, b = {}) { return h("div", { class: "galerie" + (b.portrait ? " portrait" : "") + (b.grand ? " grande" : ""), "data-n": l.length }, l.map(([f, t], i) => h("button", { type: "button", onclick: () => agrandir(l, i), "aria-label": "Agrandir : " + t }, img(f, "", !(b.grand || (i === 0 && !b.portrait))), h("span", {}, t)))); }
-function comparer(l) {
-  const A = h("img", { alt: "", draggable: "false" }), B = h("img", { alt: "", draggable: "false" }), c = h("input", { type: "range", min: 0, max: 100, step: .5, value: 50, "aria-label": "Comparer le rendu et le maillage" }), boite = h("div", { class: "comparer" }, A, B, h("i", { class: "ligne", "aria-hidden": "true" }), h("b", {}, "Rendu"), h("b", {}, "Maillage"), c), leg = h("figcaption", {});
+function comparer(l, [na, nb] = ["Rendu", "Maillage"]) {
+  const A = h("img", { alt: "", draggable: "false" }), B = h("img", { alt: "", draggable: "false" }), c = h("input", { type: "range", min: 0, max: 100, step: .5, value: 50, "aria-label": `Comparer : ${na.toLowerCase()} et ${nb.toLowerCase()}` }), boite = h("div", { class: "comparer" }, A, B, h("i", { class: "ligne", "aria-hidden": "true" }), h("b", {}, na), h("b", {}, nb), c), leg = h("figcaption", {});
   const pos = () => boite.style.setProperty("--x", c.value + "%"); c.addEventListener("input", pos);
   const vign = h("div", { class: "vignettes" }, l.map(([f, t], i) => h("button", { type: "button", "aria-label": t, title: t, onclick: () => voir(i) }, img(f, ""))));
-  function voir(i) { const [f, t] = l[i]; A.src = src(f); B.src = f + "_fil.webp"; A.alt = t + ", rendu final"; B.alt = t + ", maillage"; leg.textContent = t; vign.childNodes.forEach((x, j) => x.setAttribute("aria-pressed", String(i === j))); }
-  boite.classList.toggle("debout", /acrobates|luffy/.test(l[0][0])); pos(); voir(0); return h("figure", { class: "maillage" }, boite, leg, vign);
+  function voir(i) { const [f, t] = l[i]; A.src = src(f); B.src = f + "_fil.webp"; A.alt = `${t}, ${na.toLowerCase()}`; B.alt = `${t}, ${nb.toLowerCase()}`; leg.textContent = t; vign.childNodes.forEach((x, j) => x.setAttribute("aria-pressed", String(i === j))); }
+  boite.classList.toggle("large", na !== "Rendu"); boite.classList.toggle("debout", /acrobates|luffy/.test(l[0][0])); pos(); voir(0); return h("figure", { class: "maillage" }, boite, leg, vign);
 }
 function eclate(dossier, nb, textes) {
   const im = Array.from({ length: nb }, (_, i) => `${dossier}f${String(i).padStart(3, "0")}.jpg`), a = h("img", { src: im[nb - 1], alt: "Les pièces de la 4L qui s'assemblent" }), c = h("input", { type: "range", min: 0, max: nb - 1, value: nb - 1, "aria-label": "Monter ou démonter la 4L" }), li = textes.map(([t, d]) => h("li", {}, h("strong", {}, t), h("span", {}, d))); const cache = [];
@@ -117,7 +117,7 @@ function bloc(b, p) {
   if (b.eclate) s.push(eclate(b.eclate, b.nb, b.etapes));
   else if (b.etapes) s.push(h("ol", { class: "etapes" }, b.etapes.map(([t, d]) => h("li", {}, h("strong", {}, t), h("span", {}, d)))));
   if (b.points) s.push(h("dl", { class: "points" }, b.points.map(([t, d]) => h("div", {}, h("dt", {}, t), h("dd", {}, d)))));
-  if (b.angles) s.push(galerie(b.angles, b)); if (b.maillage) s.push(comparer(b.maillage));
+  if (b.angles) s.push(galerie(b.angles, b)); if (b.maillage) s.push(comparer(b.maillage, b.noms));
   if (b.extraits) s.push(h("div", { class: "extraits" + (b.vertical ? " verticaux" : "") }, b.extraits.map(([f, t, d]) => h("article", {}, video(f, f + ".webp", { vertical: b.vertical }), h("h3", {}, t), d && h("p", {}, d)))));
   return h("section", {}, s);
 }
