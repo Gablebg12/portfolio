@@ -79,7 +79,7 @@ export function herbe(root, densite = 45) {
     sc.set(l, h, l); m.compose(p, q, sc); brin.setMatrixAt(i, m);
     brin.setColorAt(i, coul.setRGB(...verts[(Math.random() * verts.length) | 0]));
   }
-  brin.castShadow = false; brin.receiveShadow = true;
+  brin.name = "herbe"; brin.castShadow = false; brin.receiveShadow = true;
   root.add(brin);
 }
 
